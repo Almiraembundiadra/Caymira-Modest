@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script src="login.js"></script>
+    <div class="container">
+        <div class="left-panel">
+            <img src="jubah login.jpg">
+        </div>
+
+        <div class="right-panel">
+            <h2 class="title">LOGIN</h2>
+            
+            <form action="#" method="POST">
+             
+                <div class="input-group">
+                    <label>USERNAME</label>
+                    <div class="input-wrapper">
+                        <i class="fa-regular fa-user"></i>
+                        <input type="text" placeholder="" required>
+                    </div>
+
+                <div class="input-group">
+                    <label>PASSWORD</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" placeholder="" required>
+                    </div>
+                </div>
+
+                <div class="btn-wrapper">
+                    <button type="submit" class="login-btn">Login</button>
+                </div>
+            </form>
+
+            <div class="social-login">
+                <p>Or sign up with</p>
+                <div class="social-icons">
+                    <button class="social-btn facebook">
+                        <i class="fa-brands fa-facebook"></i>
+                    </button>
+                    <button class="social-btn google">
+                        <i class="fa-brands fa-google"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
+
+
+/* --- Reset Dasar --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    /* Latar belakang dengan gradasi sangat lembut agar Card putih menonjol */
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* --- Container Utama (Card) --- */
+.container {
+    display: flex;
+    width: 100%;
+    max-width: 1050px;
+    background-color: #ffffff;
+    border-radius: 24px; /* Sudut lebih membulat kekinian */
+    /* Bayangan modern: besar tapi sangat transparan */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08), 
+                0 1px 3px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+/* --- Panel Kiri (Gambar) --- */
+.left-panel {
+    flex: 1.2; /* Dibuat sedikit lebih lebar dari form untuk proporsi estetik */
+    position: relative;
+    background-color: #fafafa;
+    .left-panel img {
+    width: 30%;      /* kecilin ukuran gambar */
+    max-width: 100px; /* batas maksimal */
+    height: auto;
+}
+}
+
+.left-panel img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.5s ease;
+}
+
+/* Sedikit efek zoom pada gambar saat hover di area card (opsional tapi keren) */
+.container:hover .left-panel img {
+    transform: scale(1.02);
+}
+
+/* --- Panel Kanan (Form) --- */
+.right-panel {
+    flex: 1;
+    padding: 60px 70px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: #ffffff;
+    z-index: 1; /* Memastikan bayangan input tidak tertutup */
+}
+
+h2.title {
+    text-align: center;
+    font-size: 34px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 40px;
+    letter-spacing: 1.5px;
+    position: relative;
+}
+
+/* Garis dekoratif kecil di bawah judul */
+h2.title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 4px;
+    background: #d4a373; /* Warna aksen elegan (Earth tone) */
+    border-radius: 2px;
+}
+
+/* --- Kolom Input --- */
+.input-group {
+    margin-bottom: 24px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 13px;
+    color: #718096; /* Abu-abu lembut */
+    margin-bottom: 8px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-wrapper i {
+    position: absolute;
+    top: 50%;
+    left: 20px;
+    transform: translateY(-50%);
+    color: #a0aec0;
+    font-size: 18px;
+    transition: color 0.3s ease;
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 16px 20px 16px 55px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 16px; /* Bentuk input modern ala iOS */
+    background-color: #f8fafc;
+    outline: none;
+    font-size: 15px;
+    color: #2d3748;
+    transition: all 0.3s ease;
+}
+
+/* Efek saat user mengetik (Focus State) */
+.input-wrapper input:focus {
+    background-color: #ffffff;
+    border-color: #d4a373;
+    /* Efek cincin cahaya di sekitar input */
+    box-shadow: 0 0 0 4px rgba(212, 163, 115, 0.15); 
+}
+
+.input-wrapper input:focus + i {
+    color: #d4a373;
+}
+
+/* --- Tombol Login --- */
+.btn-wrapper {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+}
+
+.login-btn {
+    background: linear-gradient(135deg, #d4a373 0%, #bc8a5f 100%);
+    color: #ffffff;
+    border: none;
+    padding: 14px 45px;
+    border-radius: 30px; /* Bentuk pil */
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    box-shadow: 0 8px 15px rgba(212, 163, 115, 0.3);
+    transition: all 0.3s ease;
+}
+
+/* Efek hover tombol */
+.login-btn:hover {
+    transform: translateY(-3px); /* Terangkat sedikit */
+    box-shadow: 0 12px 20px rgba(212, 163, 115, 0.4);
+}
+
+.login-btn:active {
+    transform: translateY(1px); /* Efek tertekan */
+    box-shadow: 0 5px 10px rgba(212, 163, 115, 0.3);
+}
+
+/* --- Bagian Social Login --- */
+.social-login {
+    margin-top: 45px;
+    text-align: center;
+    position: relative;
+}
+
+/* Garis tipis dengan tulisan di tengah */
+.social-login p {
+    font-size: 14px;
+    color: #a0aec0;
+    margin-bottom: 25px;
+    position: relative;
+    display: inline-block;
+    padding: 0 15px;
+    background-color: #ffffff;
+    z-index: 2;
+}
+
+.social-login::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background-color: #edf2f7;
+    z-index: 1;
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.social-btn {
+    width: 65px;
+    height: 50px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-size: 22px;
+    transition: all 0.3s ease;
+}
+
+.social-btn:hover {
+    border-color: #cbd5e0;
+    background-color: #f8fafc;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.05);
+}
+
+.social-btn.facebook i {
+    color: #1877f2;
+}
+
+.social-btn.google i {
+    background: conic-gradient(from -45deg, #ea4335 110deg, #4285f4 90deg 180deg, #34a853 180deg 270deg, #fbbc05 270deg) 73% 55%/150% 150% no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+
+/* --- Desain Responsif (HP / Tablet Kecil) --- */
+@media (max-width: 900px) {
+    .container {
+        flex-direction: column;
+        max-width: 450px;
+    }
+    
+    .left-panel {
+        height: 300px;
+        flex: none;
+    }
+
+    .right-panel {
+        padding: 40px 30px;
+    }
+    
+    .login-btn {
+        width: 100%; /* Tombol memanjang penuh di layar HP */
+        justify-content: center;
+    }
+}
